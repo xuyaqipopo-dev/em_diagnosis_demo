@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTAM - 创编流信号诊断前置(Inline版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .dropdown-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+        .fade-in-down { animation: fadeInDown 0.3s ease-out forwards; }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans text-gray-800 py-8">
+
+    <!-- 主创编表单区域 (居中单列结构，更符合真实TTAM) -->
+    <div class="max-w-3xl mx-auto bg-white border border-gray-200 shadow-sm rounded-lg p-8">
+        <h1 class="text-2xl font-bold text-gray-900 mb-8 pb-4 border-b">Create Ad Group</h1>
+
+        <!-- Optimization location -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold text-gray-900 mb-4">Optimization location</h3>
+            <label class="flex items-start gap-3 cursor-pointer mb-4">
+                <div class="mt-0.5 w-5 h-5 rounded-full border-4 border-teal-500 bg-white shadow-sm flex-shrink-0"></div>
+                <div>
+                    <div class="font-medium text-gray-900">Website</div>
+                    <div class="text-sm text-gray-500">Drive conversions on your website</div>
+                </div>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer opacity-60">
+                <div class="mt-0.5 w-5 h-5 rounded-full border border-gray-300 bg-white flex-shrink-0"></div>
+                <div>
+                    <div class="font-medium text-gray-900">TikTok Instant Page</div>
+                    <div class="text-sm text-gray-500">Drive conversions on your TikTok Instant Page</div>
+                </div>
+            </label>
+        </div>
+
+        <!-- Goal -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold text-gray-900 mb-2">Goal</h3>
+            <div class="relative">
+                <select class="w-full appearance-none bg-white border border-gray-300 text-gray-700 py-2.5 px-4 pr-8 rounded focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                    <option>Conversion</option>
+                </select>
+                <i data-lucide="chevron-down" class="absolute right-3 top-3 w-5 h-5 text-gray-400 pointer-events-none"></i>
+            </div>
+        </div>
+
+        <!-- Data connection -->
+        <div class="mb-8 relative" id="pixel-dropdown-container">
+            <h3 class="text-sm font-bold text-gray-900 mb-2">Data connection</h3>
+            <div class="relative cursor-pointer" onclick="toggleDropdown('pixel-dropdown')">
+                <div class="w-full bg-white border border-teal-500 text-gray-900 py-2.5 px-4 pr-8 rounded shadow-sm flex justify-between items-center">
+                    <span id="selected-pixel">shawn's demo</span>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="x-circle" class="w-4 h-4 text-gray-400 hover:text-gray-600"></i>
+                        <i data-lucide="chevron-up" class="w-5 h-5 text-gray-500"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Pixel Dropdown Menu -->
+            <div id="pixel-dropdown" class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-md dropdown-shadow">
+                <div class="p-2 border-b border-gray-100">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-400"></i>
+                        <input type="text" placeholder="Search" class="w-full pl-9 pr-3 py-2 bg-gray-50 border-none rounded text-sm focus:outline-none">
+                    </div>
+                </div>
+                <ul class="max-h-60 overflow-y-auto py-1">
+                    <li class="px-4 py-2.5 hover:bg-teal-50 flex justify-between items-center cursor-pointer">
+                        <span class="text-sm text-gray-700">test 03-06-2026</span>
+                        <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">Active</span>
+                    </li>
+                    <li class="px-4 py-2.5 bg-teal-50 flex justify-between items-center cursor-pointer" onclick="selectPixel('shawn\'s demo')">
+                        <span class="text-sm text-gray-900 font-medium">shawn's demo</span>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">Active</span>
+                            <i data-lucide="check" class="w-4 h-4 text-teal-600"></i>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Optimization event -->
+        <div class="mb-8 relative" id="event-dropdown-container">
+            <h3 class="text-sm font-bold text-gray-900 mb-2">Optimization event</h3>
+            
+            <div class="relative cursor-pointer" onclick="toggleDropdown('event-dropdown')">
+                <div class="w-full bg-white border border-gray-300 hover:border-teal-500 text-gray-500 py-2.5 px-4 pr-8 rounded flex justify-between items-center transition-colors" id="event-selector">
+                    <span id="selected-event">Select an event</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 pointer-events-none"></i>
+                </div>
+            </div>
+            
+            <!-- Event Dropdown Menu -->
+            <div id="event-dropdown" class="hidden absolute z-20 w-full mt-1 bg-white border border-gray-200 rounded-md dropdown-shadow">
+                <div class="p-2 border-b border-gray-100">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-400"></i>
+                        <input type="text" placeholder="Search" class="w-full pl-9 pr-3 py-2 bg-gray-50 border-none rounded text-sm focus:outline-none">
+                    </div>
+                </div>
+                <div class="px-4 py-2 border-b border-gray-100 flex gap-4 text-sm font-medium">
+                    <span class="text-teal-600 border-b-2 border-teal-600 pb-2 -mb-2">Standard event</span>
+                    <span class="text-gray-400 hover:text-gray-600 cursor-pointer">Custom conversion</span>
+                </div>
+                <!-- 移除了 max-h-60 overflow-y-auto 以允许 Hover Tooltip 正常溢出显示 -->
+                <ul class="py-1 pb-2">
+                    <li class="px-4 py-2.5 hover:bg-teal-50 flex justify-between items-center cursor-pointer" onclick="selectEvent('AddToCart', 'missing_content_id')">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-gray-700">Add to cart</span>
+                            <!-- 列表中也可以透出小红点或警告icon暗示有问题 -->
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-orange-500"></i>
+                        </div>
+                        <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">Active</span>
+                    </li>
+                    <li class="px-4 py-2.5 hover:bg-teal-50 flex justify-between items-center cursor-pointer" onclick="selectEvent('Purchase', 'missing_value')">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-gray-700">Purchase</span>
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-orange-500"></i>
+                        </div>
+                        <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">Active</span>
+                    </li>
+                    <li class="px-4 py-2.5 hover:bg-teal-50 flex justify-between items-center cursor-pointer" onclick="selectEvent('ViewContent', 'none')">
+                        <span class="text-sm text-gray-700">View content</span>
+                        <span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded">Active</span>
+                    </li>
+                    
+                    <!-- 新增：缺失事件 (置灰+Hover提示) -->
+                    <li class="px-4 py-3 mt-1 border-t border-gray-50 bg-gray-50 flex justify-between items-center cursor-not-allowed group relative">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-gray-400">Initiate order</span>
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-gray-400"></i>
+                        </div>
+                        <span class="px-2 py-0.5 bg-gray-200 text-gray-500 text-xs font-medium rounded">Missing</span>
+
+                        <!-- Hover Tooltip (使用 pt-2 作为悬停桥接区，防止鼠标移出时消失) -->
+                        <div class="absolute left-4 top-[100%] pt-2 hidden group-hover:block z-50 cursor-default">
+                            <div class="w-72 bg-white border border-gray-200 shadow-2xl rounded-lg p-4">
+                                <div class="flex gap-2 items-start mb-2">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <h5 class="text-sm font-bold text-gray-900 mb-1">强烈建议回传此事件</h5>
+                                        <p class="text-xs text-gray-600 leading-relaxed mb-3">
+                                            系统发现您的链路中包含下单节点，但尚未回传 <strong>Initiate order</strong> 事件。大盘数据显示，补充此关键中转信号，可为您带来平均 <span class="text-green-600 font-bold bg-green-50 px-1 rounded">+12%</span> 的事件增量。
+                                        </p>
+                                        <!-- EM 引流按钮 -->
+                                        <button onclick="openEMDemo()" class="text-teal-600 hover:text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-100 py-1.5 px-3 rounded text-xs font-medium flex items-center justify-center gap-1 w-full transition-colors">
+                                            前往 Events Manager 配置 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 内嵌式信号诊断卡片 (Inline Insights Container) -->
+            <div id="inline-insights-container" class="hidden mt-3 bg-orange-50 border border-orange-200 rounded-lg p-4 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1 h-full bg-orange-400"></div>
+                
+                <div class="flex items-start gap-3 pl-2">
+                    <i data-lucide="alert-triangle" class="text-orange-500 w-5 h-5 mt-0.5 flex-shrink-0"></i>
+                    <div class="flex-1">
+                        <h4 class="text-sm font-bold text-gray-900 mb-1" id="issue-title">检测到信号质量问题</h4>
+                        <p class="text-xs text-gray-600" id="issue-desc">您当前的事件回传存在参数缺失，这将影响广告系统的学习效率。</p>
+                        
+                        <div class="mt-2 inline-flex items-center gap-1.5 bg-white border border-orange-100 text-orange-800 text-xs px-2 py-1 rounded">
+                            <i data-lucide="tag" class="w-3 h-3"></i>
+                            <span id="issue-detail">缺少参数</span>
+                        </div>
+
+                        <!-- 预期收益预估 (重点需求) -->
+                        <div class="mt-4 bg-white border border-gray-100 rounded-lg p-3 shadow-sm">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+                                    <i data-lucide="trending-up" class="text-green-500 w-4 h-4"></i>
+                                    修复预期影响
+                                </span>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-lg font-black text-green-600" id="impact-metric">+8% ~ +15%</span>
+                                    <span class="text-xs font-bold text-gray-600" id="impact-type">ROAS 提升</span>
+                                </div>
+                            </div>
+                            <!-- 免责声明 -->
+                            <p class="text-[10px] text-gray-400 mt-2 leading-tight">
+                                * 大盘测算平均收益，非个案承诺。平台不保证实际投放效果绝对等同于此预估范围。
+                            </p>
+                        </div>
+
+                        <!-- 快捷跳转 EM (重点需求) -->
+                        <div class="mt-4">
+                            <button onclick="openEMDemo()" class="flex items-center justify-center gap-1.5 text-xs font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 py-2 px-4 rounded transition-colors w-full sm:w-auto">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                前往 Events Manager 诊断与修复
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End 内嵌卡片 -->
+
+        </div>
+
+        <!-- Bid Strategy (Visual only) -->
+        <div class="mb-8 opacity-50 pointer-events-none">
+            <h3 class="text-sm font-bold text-gray-900 mb-2">Bid strategy</h3>
+            <div class="relative mb-4">
+                <select class="w-full appearance-none bg-gray-50 border border-gray-300 text-gray-700 py-2.5 px-4 pr-8 rounded">
+                    <option>Target cost per result</option>
+                </select>
+                <i data-lucide="chevron-down" class="absolute right-3 top-3 w-5 h-5 text-gray-400"></i>
+            </div>
+            
+            <div class="flex items-center gap-2 mb-2">
+                <h3 class="text-sm font-bold text-gray-900">Target CPA</h3>
+                <i data-lucide="help-circle" class="w-4 h-4 text-gray-400"></i>
+                <span class="bg-teal-50 text-teal-600 text-xs px-2 py-0.5 rounded font-medium flex items-center gap-1">
+                    <i data-lucide="ticket" class="w-3 h-3"></i> Incentive offer
+                </span>
+            </div>
+            <div class="relative">
+                <input type="text" value="0.76" class="w-full bg-white border border-gray-300 text-gray-900 py-2.5 px-4 pr-32 rounded focus:outline-none">
+                <span class="absolute right-4 top-2.5 text-gray-500 text-sm">USD/Conversion</span>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    lucide.createIcons();
+
+    function toggleDropdown(id) {
+        const dropdown = document.getElementById(id);
+        const isHidden = dropdown.classList.contains('hidden');
+        
+        document.getElementById('pixel-dropdown').classList.add('hidden');
+        document.getElementById('event-dropdown').classList.add('hidden');
+        
+        if (isHidden) {
+            dropdown.classList.remove('hidden');
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const pixelContainer = document.getElementById('pixel-dropdown-container');
+        const eventContainer = document.getElementById('event-dropdown-container');
+        
+        if (!pixelContainer.contains(event.target)) {
+            document.getElementById('pixel-dropdown').classList.add('hidden');
+        }
+        if (!eventContainer.contains(event.target)) {
+            document.getElementById('event-dropdown').classList.add('hidden');
+        }
+    });
+
+    function selectPixel(pixelName) {
+        document.getElementById('selected-pixel').textContent = pixelName;
+        document.getElementById('pixel-dropdown').classList.add('hidden');
+        
+        document.getElementById('selected-event').textContent = 'Select an event';
+        document.getElementById('selected-event').classList.remove('text-gray-900');
+        document.getElementById('selected-event').classList.add('text-gray-500');
+        document.getElementById('event-selector').classList.remove('border-red-400');
+        document.getElementById('event-selector').classList.add('border-gray-300');
+        showInlineInsights('none');
+    }
+
+    function selectEvent(eventName, issueType) {
+        const selector = document.getElementById('selected-event');
+        selector.textContent = eventName;
+        selector.classList.remove('text-gray-500');
+        selector.classList.add('text-gray-900', 'font-medium');
+        
+        document.getElementById('event-dropdown').classList.add('hidden');
+
+        showInlineInsights(issueType, eventName);
+    }
+
+    function showInlineInsights(issueType, eventName) {
+        const container = document.getElementById('inline-insights-container');
+        const selectorContainer = document.getElementById('event-selector');
+        
+        if (issueType === 'none') {
+            container.classList.add('hidden');
+            selectorContainer.classList.remove('border-red-400');
+            selectorContainer.classList.add('border-teal-500');
+            return;
+        }
+
+        // 显示警告并触发下拉动画
+        container.classList.remove('hidden');
+        container.classList.remove('fade-in-down');
+        void container.offsetWidth; 
+        container.classList.add('fade-in-down');
+
+        // 表单框变红暗示有警告
+        selectorContainer.classList.remove('border-teal-500', 'border-gray-300');
+        selectorContainer.classList.add('border-red-400');
+
+        // 更新文案
+        if (issueType === 'missing_value') {
+            document.getElementById('issue-title').textContent = `${eventName} 事件缺失价值参数`;
+            document.getElementById('issue-desc').textContent = `检测到近期回传中严重缺失购买价值，无法用于计算 ROAS。`;
+            document.getElementById('issue-detail').textContent = `缺少 value / currency 参数`;
+            document.getElementById('impact-metric').textContent = `+8% ~ +15%`;
+            document.getElementById('impact-type').textContent = `ROAS 提升`;
+        } else if (issueType === 'missing_content_id') {
+            document.getElementById('issue-title').textContent = `${eventName} 事件缺失商品 ID`;
+            document.getElementById('issue-desc').textContent = `缺失商品标识符将导致无法正常向用户展示动态商品广告 (DPA)。`;
+            document.getElementById('issue-detail').textContent = `缺少 content_id 参数`;
+            document.getElementById('impact-metric').textContent = `-5% ~ -10%`;
+            document.getElementById('impact-type').textContent = `CPA 降低`;
+        }
+    }
+
+    function openEMDemo() {
+        const emUrl = "https://em-diagnosis-demo.vercel.app/"; 
+        alert("准备跳转至 Events Manager...\n\n(系统将记录您当前创编进度，修复完成后支持原路返回)");
+        window.open(emUrl, '_blank');
+    }
+
+</script>
+
+</body>
+</html>
